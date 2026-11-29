@@ -1,33 +1,34 @@
 class Solution {
-    public boolean isSubstring(String s , int i , int j, int[][] dp){
-        if(i >= j) return true;
-        if(dp[i][j] != -1) return dp[i][j] == 1;
-        if(s.charAt(i) == s.charAt(j)){
-        boolean flag = isSubstring(s , i+1, j-1, dp);
-        if(flag){
-            dp[i][j] = 1;
-            return true;
+    public boolean check(String s, int i, int j){
+        while(i<j){
+            if(s.charAt(i) != s.charAt(j)) return false;
+            i++;
+            j--;
+        }
+        return true;
+    }
+    public String helper(String s, int i, int j, String dp[][]){
+        if(i>j) return "";
+        if(dp[i][j] != "") return dp[i][j];
+        if(s.charAt(i) != s.charAt(j)){
+            String one = helper(s,i+1,j,dp);
+            String two = helper(s,i,j-1,dp);
+            if(one.length() > two.length()) return dp[i][j] = one;
+            else return dp[i][j] = two;
         }
         else{
-            dp[i][j] = 0;
-            return false;
-        }
-        }
-        dp[i][j]= 0;
-        return false;
-    }
-    public String longestPalindrome(String s) {
-        if(s.length() == 1) return s;
-        String ans = "";
-        int dp[][] = new int[s.length()][s.length()];
-        for(int arr[] : dp) Arrays.fill(arr , -1);
-        for(int i = 0; i<s.length(); i++){
-            for(int j = i; j<s.length(); j++){
-                if(isSubstring(s , i, j, dp)){
-                    if(ans.length() < j-i+1) ans = s.substring(i ,j+1);
-                }
+            if(check(s,i,j)) return dp[i][j] = s.substring(i,j+1);
+            else{
+            String one = helper(s,i+1,j,dp);
+            String two = helper(s,i,j-1,dp);
+            if(one.length() > two.length()) return dp[i][j] = one;
+            else return dp[i][j] = two;
             }
         }
-        return ans;
+    }
+    public String longestPalindrome(String s) {
+        String dp[][] = new String[s.length()][s.length()];
+        for(String arr[] : dp) Arrays.fill(arr,"");
+       return helper(s,0,s.length()-1, dp);
     }
 }
