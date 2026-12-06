@@ -13,10 +13,10 @@ class Solution {
                 pq.add(arr[i][1]);
                 i++;
             }
-            if(pq.size() == 0) break;
-            w += pq.remove();
-            k--;
-        }
+            if(pq.size() == 0) break; 
+                w += pq.remove();
+                k--;
+            }
         return w;
+        }
     }
-}
