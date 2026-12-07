@@ -1,5 +1,5 @@
 /*
-Definition for a Node.
+// Definition for a Node.
 class Node {
     public int val;
     public List<Node> neighbors;
@@ -21,23 +21,23 @@ class Node {
 class Solution {
     public Node cloneGraph(Node node) {
         if(node == null) return null;
-        HashMap<Node , Node> mp = new HashMap<>();
-        Queue<Node> q = new LinkedList<>();
         Node clone = new Node();
         clone.val = node.val;
-        mp.put(node , clone);
+        Queue<Node> q = new LinkedList<>();
+        HashMap<Node,Node> mp = new HashMap<>();
         q.add(node);
+        mp.put(node , clone);
         while(q.size() > 0){
-        Node front = q.remove();
-        List<Node> adj = front.neighbors;
-        for(Node n : adj){
-            if(!mp.containsKey(n)){
-                Node c = new Node(n.val);
-                mp.put(n,c);
-                q.add(n);
+            Node front = q.remove();
+            for(Node n : front.neighbors){
+                if(!mp.containsKey(n)){
+                    Node c = new Node();
+                    c.val = n.val;
+                    mp.put(n,c);
+                    q.add(n);
+                }
+                mp.get(front).neighbors.add(mp.get(n));
             }
-            mp.get(front).neighbors.add(mp.get(n));
-        }
         }
         return clone;
     }
