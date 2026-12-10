@@ -10,7 +10,7 @@
  */
 class Solution {
     public ListNode rev(ListNode head){
-        if(head == null || head.next == null) return null;
+        if(head.next == null) return null;
         ListNode newHead = rev(head.next);
         head.next.next = head;
         head.next = null;
